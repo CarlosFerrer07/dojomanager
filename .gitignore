@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+*.tmp
+*.temp
+.cache/
+.tmp/
+tmp/
+.env
+.env.*
+!.env.example
