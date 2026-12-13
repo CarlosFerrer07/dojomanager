@@ -3,6 +3,14 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "scripts": {
+    "dev": "pnpm --filter web --filter api --parallel run \"/^(dev|start:dev)$/\"",
+    "dev:web": "pnpm --filter web run dev",
+    "dev:api": "pnpm --filter api run start:dev",
+    "build": "pnpm -r --no-include-workspace-root run build",
+    "lint": "pnpm -r --no-include-workspace-root run lint",
+    "test": "pnpm -r --no-include-workspace-root run test && pnpm --filter api run test:e2e"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
