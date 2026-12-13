@@ -1,3 +1,7 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+allowBuilds:
+  # esbuild uses its platform-specific optional binary on standard installs.
+  esbuild: false
