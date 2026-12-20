@@ -1,4 +1,4 @@
-import type { Student } from '../../src/students/students.types.js';
+import type { Student } from '../../src/students/types/students.types.js';
 
 type StudentResponse = Omit<
   Student,

@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from '../database/database.module.js';
-import { StudentsController } from './students.controller.js';
-import { StudentsRepository } from './students.repository.js';
-import { StudentsService } from './students.service.js';
+import { StudentsController } from './controllers/students.controller.js';
+import { StudentsRepository } from './repositories/students.repository.js';
+import { StudentsService } from './services/students.service.js';
 
 @Module({
   imports: [DatabaseModule],

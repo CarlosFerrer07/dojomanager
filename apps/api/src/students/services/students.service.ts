@@ -1,7 +1,7 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import type { CreateStudentDto, UpdateStudentDto } from './students.dto.js';
-import type { Student } from './students.types.js';
-import { StudentsRepository } from './students.repository.js';
+import type { CreateStudentDto, UpdateStudentDto } from '../dto/students.dto.js';
+import type { Student } from '../types/students.types.js';
+import { StudentsRepository } from '../repositories/students.repository.js';
 
 @Injectable()
 export class StudentsService {

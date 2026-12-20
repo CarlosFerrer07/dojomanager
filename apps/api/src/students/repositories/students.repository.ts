@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, ne, or } from 'drizzle-orm';
-import { DatabaseService } from '../database/database.service.js';
-import { students } from '../database/schema/students.js';
-import type { Student } from './students.types.js';
+import { DatabaseService } from '../../database/database.service.js';
+import { students } from '../../database/schema/students.js';
+import type { Student } from '../types/students.types.js';
 
 @Injectable()
 export class StudentsRepository {

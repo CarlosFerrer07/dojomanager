@@ -10,19 +10,19 @@ import {
   StandardSchemaValidationPipe,
   UsePipes,
 } from '@nestjs/common';
-import type { Student } from './students.types.js';
-import { StudentsService } from './students.service.js';
+import type { Student } from '../types/students.types.js';
+import { StudentsService } from '../services/students.service.js';
 import {
   createStudentSchema,
   studentIdSchema,
   studentsQuerySchema,
   updateStudentSchema,
-} from './students.dto.js';
+} from '../dto/students.dto.js';
 import type {
   CreateStudentDto,
   StudentsQueryDto,
   UpdateStudentDto,
-} from './students.dto.js';
+} from '../dto/students.dto.js';
 
 @Controller('students')
 @UsePipes(StandardSchemaValidationPipe)
