@@ -2,7 +2,11 @@ import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, ne, or } from 'drizzle-orm';
 import { DatabaseService } from '../../database/database.service.js';
 import { students } from '../../database/schema/students.js';
-import type { Student } from '../types/students.types.js';
+import type {
+  Student,
+  StudentInsert,
+  StudentUpdate,
+} from '../types/students.types.js';
 
 @Injectable()
 export class StudentsRepository {
@@ -25,7 +29,7 @@ export class StudentsRepository {
     return student;
   }
 
-  async create(data: typeof students.$inferInsert): Promise<Student> {
+  async create(data: StudentInsert): Promise<Student> {
     const [student] = await this.databaseService.db
       .insert(students)
       .values(data)
@@ -35,30 +39,27 @@ export class StudentsRepository {
 
   async update(
     id: number,
-    data: Partial<
-      Pick<typeof students.$inferInsert, 'firstName' | 'lastName' | 'email'>
-    >,
+    data: StudentUpdate,
     updatedAt: Date,
   ): Promise<Student | undefined> {
+    const changes = or(
+      data.firstName === undefined
+        ? undefined
+        : ne(students.firstName, data.firstName),
+      data.lastName === undefined
+        ? undefined
+        : ne(students.lastName, data.lastName),
+      data.email === undefined ? undefined : ne(students.email, data.email),
+    );
+
+    if (changes === undefined) {
+      return undefined;
+    }
+
     const [student] = await this.databaseService.db
       .update(students)
       .set({ ...data, updatedAt })
-      .where(
-        and(
-          eq(students.id, id),
-          or(
-            data.firstName === undefined
-              ? undefined
-              : ne(students.firstName, data.firstName),
-            data.lastName === undefined
-              ? undefined
-              : ne(students.lastName, data.lastName),
-            data.email === undefined
-              ? undefined
-              : ne(students.email, data.email),
-          ),
-        ),
-      )
+      .where(and(eq(students.id, id), changes))
       .returning();
     return student;
   }
