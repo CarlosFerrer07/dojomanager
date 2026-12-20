@@ -1,4 +1,5 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import type { CreateStudentDto, UpdateStudentDto } from './students.dto.js';
 import type { Student } from './students.types.js';
 import { StudentsRepository } from './students.repository.js';
 
@@ -9,7 +10,49 @@ export class StudentsService {
     private readonly studentsRepository: StudentsRepository,
   ) {}
 
-  findAll(): Promise<Student[]> {
-    return this.studentsRepository.findAll();
+  findAll(active?: boolean): Promise<Student[]> {
+    return this.studentsRepository.findAll(active);
+  }
+
+  async findOne(id: number): Promise<Student> {
+    const student = await this.studentsRepository.findOne(id);
+    if (!student) {
+      throw new NotFoundException(`Student ${id} not found`);
+    }
+    return student;
+  }
+
+  create(data: CreateStudentDto): Promise<Student> {
+    return this.studentsRepository.create({
+      ...data,
+      active: true,
+      deactivatedAt: null,
+    });
+  }
+
+  async update(id: number, data: UpdateStudentDto): Promise<Student> {
+    const student = await this.studentsRepository.update(id, data, new Date());
+    return student ?? this.findOne(id);
+  }
+
+  async deactivate(id: number): Promise<Student> {
+    const now = new Date();
+    const student = await this.studentsRepository.updateStatus(
+      id,
+      false,
+      now,
+      now,
+    );
+    return student ?? this.findOne(id);
+  }
+
+  async activate(id: number): Promise<Student> {
+    const student = await this.studentsRepository.updateStatus(
+      id,
+      true,
+      null,
+      new Date(),
+    );
+    return student ?? this.findOne(id);
   }
 }

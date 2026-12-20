@@ -8,6 +8,13 @@
       "when": 1797686980762,
       "tag": "0000_create_students",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797754694043,
+      "tag": "0001_add_student_deactivated_at",
+      "breakpoints": true
     }
   ]
 }
