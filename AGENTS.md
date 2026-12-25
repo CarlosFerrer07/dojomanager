@@ -11,7 +11,7 @@
 - Use `INTEGER GENERATED ALWAYS AS IDENTITY` for auto-incrementing primary keys in all database tables. Do not use UUID or SERIAL primary keys.
 - Generate all Drizzle migrations with `--name` and a descriptive English name in snake_case, for example `pnpm --filter api db:generate --name=create_students`.
 - Follow a layered architecture within a modular monolith, keeping implementation simple.
-- In a future task, use `@nestjs/schedule` to manage deletion or anonymization of student data after more than one year of deactivation.
+- Archive inactive students with a known deactivation date after more than twelve calendar months in UTC. The daily job runs at 03:00 UTC when `STUDENTS_CLEANUP_ENABLED=true`. Keep student records and their history. Exclude archived students from lists by default, and clear both lifecycle timestamps on reactivation.
 
 ## Feature structure
 

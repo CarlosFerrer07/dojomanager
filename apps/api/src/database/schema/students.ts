@@ -13,6 +13,7 @@ export const students = pgTable('students', {
   email: text('email').notNull(),
   active: boolean('active').notNull().default(true),
   deactivatedAt: timestamp('deactivated_at', { withTimezone: true }),
+  archivedAt: timestamp('archived_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),

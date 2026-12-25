@@ -33,6 +33,29 @@ describe('StudentsRepository', () => {
     }
   });
 
+  describe('archiveInactiveStudents', () => {
+    it('updates both timestamps in one conditional statement and returns the affected count', async () => {
+      postgres.mockRows([1], [2]);
+      postgres.mockRows();
+
+      const firstCount = await repository.archiveInactiveStudents();
+      const secondCount = await repository.archiveInactiveStudents();
+
+      expect(firstCount).toBe(2);
+      expect(secondCount).toBe(0);
+      expect(postgres.query).toHaveBeenCalledTimes(2);
+      for (const [query, parameters] of postgres.query.mock.calls) {
+        expect(parameters).toEqual([false]);
+        expect(query.text).toContain(
+          'update "students" set "archived_at" = statement_timestamp(), "updated_at" = statement_timestamp()',
+        );
+        expect(query.text).toContain(
+          `where ("students"."active" = $1 and "students"."deactivated_at" is not null and "students"."deactivated_at" < ((statement_timestamp() AT TIME ZONE 'UTC') - interval '12 months') AT TIME ZONE 'UTC' and "students"."archived_at" is null)`,
+        );
+      }
+    });
+  });
+
   describe('update', () => {
     it.each([
       { description: 'an empty object', data: {} },

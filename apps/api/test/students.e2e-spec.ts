@@ -19,6 +19,7 @@ const invalidStudentData = [
   { lastName: null },
   { email: 'invalid' },
   { active: false },
+  { archivedAt: '2026-01-01T00:00:00.000Z' },
   { deactivatedAt: '2026-01-01T00:00:00.000Z' },
   { id: 1 },
   { unknown: true },
@@ -55,7 +56,7 @@ describe('Students (e2e)', () => {
   });
 
   describe('GET /students', () => {
-    it('returns both active and inactive students when no filter is provided', async () => {
+    it('returns active and inactive students whose archive date is null by default', async () => {
       const activeStudent = studentFixture();
       const inactiveStudent = studentFixture({ id: 2, active: false });
       postgres.mockRows(studentRow(activeStudent), studentRow(inactiveStudent));
@@ -65,7 +66,9 @@ describe('Students (e2e)', () => {
       expect(response.status).toBe(200);
       expect(response.body).toEqual([activeStudent, inactiveStudent]);
       expect(postgres.query).toHaveBeenCalledWith(
-        expect.objectContaining({ text: expect.not.stringContaining('where') }),
+        expect.objectContaining({
+          text: expect.stringContaining('"students"."archived_at" is null'),
+        }),
         [],
       );
     });
@@ -98,10 +101,39 @@ describe('Students (e2e)', () => {
       },
     );
 
+    it.each([true, false])(
+      'combines archived=%s with active=false',
+      async (archived) => {
+        const student = studentFixture({
+          active: false,
+          archivedAt: archived ? modificationTime : null,
+        });
+        postgres.mockRows(studentRow(student));
+
+        const response = await http
+          .get('/students')
+          .query({ archived, active: false });
+
+        expect(response.status).toBe(200);
+        expect(response.body).toEqual([student]);
+        expect(postgres.query).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({
+            text: expect.stringContaining(
+              `"students"."archived_at" is ${archived ? 'not null' : 'null'} and "students"."active" = $1`,
+            ),
+          }),
+          [false],
+        );
+      },
+    );
+
     it.each([
       'active=yes',
       'active=1',
       'active=true&active=false',
+      'archived=yes',
+      'archived=1',
+      'archived=true&archived=false',
       'unknown=true',
     ])('returns 400 for invalid query parameters: %s', async (params) => {
       const response = await http.get('/students?' + params);
@@ -323,7 +355,7 @@ describe('Students (e2e)', () => {
   });
 
   describe('PATCH /students/:id/activate', () => {
-    it('reactivates a student, clears deactivatedAt and sets updatedAt to the current time', async () => {
+    it('reactivates an archived student and clears both lifecycle timestamps', async () => {
       vi.useFakeTimers({ toFake: ['Date'] });
       vi.setSystemTime(new Date(modificationTime));
       const activeStudent = studentFixture({ updatedAt: modificationTime });
@@ -335,9 +367,11 @@ describe('Students (e2e)', () => {
       expect(response.body).toEqual(activeStudent);
       expect(postgres.query).toHaveBeenCalledWith(
         expect.objectContaining({
-          text: expect.stringContaining('"students"."active" <>'),
+          text: expect.stringContaining(
+            '"deactivated_at" = $2, "archived_at" = $3',
+          ),
         }),
-        [true, null, modificationTime, 1, true],
+        [true, null, null, modificationTime, 1, true],
       );
     });
 

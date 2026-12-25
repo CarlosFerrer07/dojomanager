@@ -35,7 +35,7 @@ export class StudentsController {
   findAll(
     @Query({ schema: studentsQuerySchema }) query: StudentsQueryDto,
   ): Promise<Student[]> {
-    return this.studentsService.findAll(query.active);
+    return this.studentsService.findAll(query.active, query.archived);
   }
 
   @Get(':id')

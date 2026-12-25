@@ -6,11 +6,14 @@ export const studentIdSchema = z
   .transform(Number)
   .pipe(z.int().positive().max(2147483647));
 
+const booleanQueryParameter = z
+  .enum(['true', 'false'])
+  .transform((value) => value === 'true')
+  .optional();
+
 export const studentsQuerySchema = z.strictObject({
-  active: z
-    .enum(['true', 'false'])
-    .transform((value) => value === 'true')
-    .optional(),
+  active: booleanQueryParameter,
+  archived: booleanQueryParameter,
 });
 
 export const createStudentSchema = z.strictObject({

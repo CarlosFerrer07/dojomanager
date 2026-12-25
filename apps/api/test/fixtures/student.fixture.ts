@@ -2,11 +2,12 @@ import type { Student } from '../../src/students/types/students.types.js';
 
 type StudentResponse = Omit<
   Student,
-  'createdAt' | 'updatedAt' | 'deactivatedAt'
+  'createdAt' | 'updatedAt' | 'deactivatedAt' | 'archivedAt'
 > & {
   createdAt: string;
   updatedAt: string;
   deactivatedAt: string | null;
+  archivedAt: string | null;
 };
 
 export const studentInput = {
@@ -23,6 +24,7 @@ export function studentFixture(
     ...studentInput,
     active: true,
     deactivatedAt: null,
+    archivedAt: null,
     createdAt: '2026-01-01T00:00:00.000Z',
     updatedAt: '2026-01-01T00:00:00.000Z',
     ...overrides,
@@ -38,6 +40,7 @@ export function studentRow(student: StudentResponse) {
     student.email,
     student.active,
     student.deactivatedAt,
+    student.archivedAt,
     student.createdAt,
     student.updatedAt,
   ];

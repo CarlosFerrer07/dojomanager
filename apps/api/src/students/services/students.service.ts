@@ -10,8 +10,12 @@ export class StudentsService {
     private readonly studentsRepository: StudentsRepository,
   ) {}
 
-  findAll(active?: boolean): Promise<Student[]> {
-    return this.studentsRepository.findAll(active);
+  findAll(active?: boolean, archived?: boolean): Promise<Student[]> {
+    return this.studentsRepository.findAll(active, archived);
+  }
+
+  archiveInactiveStudents(): Promise<number> {
+    return this.studentsRepository.archiveInactiveStudents();
   }
 
   async findOne(id: number): Promise<Student> {
