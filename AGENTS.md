@@ -26,3 +26,11 @@
 - Use small fixtures and focused helpers for repeated setup. Keep HTTP responses and other relevant assertions visible in each test.
 - Isolate PostgreSQL mocks from test suites, create fresh test state for each test, and restore mocks and other resources during teardown.
 - Use parameterized tests for equivalent validation cases and keep tests independent of execution order.
+
+## Frontend conventions
+
+- Organize domain code under `apps/web/src/features/<feature>/`. Keep UI in `components/`, query hooks in `hooks/`, response types in `types/`, and requests in `api/`.
+- Keep reusable shadcn/ui primitives in `src/components/ui/` and access shared modules through the `@/` alias.
+- Use Tailwind utilities and shadcn/ui theme tokens. Keep UI copy in English, preserve keyboard access, and check narrow viewports.
+- Use TanStack Query for server state. Pass its abort signal to `fetch`, handle HTTP errors, and render loading, error, and empty states.
+- Use relative `/api/` URLs. Vite strips the prefix and forwards requests to NestJS at `http://127.0.0.1:3000` by default. Set `API_PROXY_TARGET` in the shell or in `apps/web/.env.local` to use another local API target. Production hosting must route the same prefix to NestJS.
