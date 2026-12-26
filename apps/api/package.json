@@ -21,7 +21,10 @@
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
-    "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
+    "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
+    "prestart:dev": "pnpm --filter @dojomanager/contracts build",
+    "prestart:debug": "pnpm --filter @dojomanager/contracts build",
+    "prestart": "pnpm --filter @dojomanager/contracts build"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
@@ -33,7 +36,8 @@
     "pg": "8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "@dojomanager/contracts": "workspace:*"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.0",

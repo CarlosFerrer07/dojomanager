@@ -4,12 +4,14 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "pnpm --filter web --filter api --parallel run \"/^(dev|start:dev)$/\"",
+    "dev": "pnpm --filter @dojomanager/contracts build && pnpm --filter @dojomanager/contracts --filter web --filter api --parallel run \"/^(dev|start:dev)$/\"",
     "dev:web": "pnpm --filter web run dev",
     "dev:api": "pnpm --filter api run start:dev",
     "build": "pnpm -r --no-include-workspace-root run build",
     "lint": "pnpm -r --no-include-workspace-root run lint",
-    "test": "pnpm -r --no-include-workspace-root run test && pnpm --filter api run test:e2e"
+    "test": "pnpm -r --no-include-workspace-root run test && pnpm --filter api run test:e2e",
+    "pretest": "pnpm --filter @dojomanager/contracts build",
+    "prelint": "pnpm --filter @dojomanager/contracts build"
   },
   "keywords": [],
   "author": "",

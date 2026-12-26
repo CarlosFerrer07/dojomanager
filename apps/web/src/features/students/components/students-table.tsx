@@ -7,7 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import type { Student } from '../types/student'
+import type { Student } from '@dojomanager/contracts/students'
 
 const joinedDate = new Intl.DateTimeFormat('en', {
   dateStyle: 'medium',

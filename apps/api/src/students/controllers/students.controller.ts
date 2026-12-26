@@ -17,12 +17,12 @@ import {
   studentIdSchema,
   studentsQuerySchema,
   updateStudentSchema,
-} from '../dto/students.dto.js';
+} from '@dojomanager/contracts/students';
 import type {
   CreateStudentDto,
   StudentsQueryDto,
   UpdateStudentDto,
-} from '../dto/students.dto.js';
+} from '@dojomanager/contracts/students';
 
 @Controller('students')
 @UsePipes(StandardSchemaValidationPipe)

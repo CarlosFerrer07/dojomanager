@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const studentIdSchema = z
   .string()
@@ -7,8 +7,8 @@ export const studentIdSchema = z
   .pipe(z.int().positive().max(2147483647));
 
 const booleanQueryParameter = z
-  .enum(['true', 'false'])
-  .transform((value) => value === 'true')
+  .enum(["true", "false"])
+  .transform((value) => value === "true")
   .optional();
 
 export const studentsQuerySchema = z.strictObject({
@@ -25,9 +25,20 @@ export const createStudentSchema = z.strictObject({
 export const updateStudentSchema = createStudentSchema
   .partial()
   .refine((value) => Object.keys(value).length > 0, {
-    message: 'At least one field is required',
+    message: "At least one field is required",
   });
 
-export type StudentsQueryDto = z.infer<typeof studentsQuerySchema>;
-export type CreateStudentDto = z.infer<typeof createStudentSchema>;
-export type UpdateStudentDto = z.infer<typeof updateStudentSchema>;
+export const studentSchema = z.object({
+  id: z.int().positive().max(2147483647),
+  firstName: z.string(),
+  lastName: z.string(),
+  email: z.string(),
+  active: z.boolean(),
+  deactivatedAt: z.iso.datetime().nullable(),
+  archivedAt: z.iso.datetime().nullable(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+});
+
+export const studentsResponseSchema = z.array(studentSchema);
+

@@ -1,4 +1,7 @@
-import type { Student } from '../types/student'
+import {
+  studentsResponseSchema,
+  type Student,
+} from '@dojomanager/contracts/students'
 
 export async function getStudents(signal: AbortSignal): Promise<Student[]> {
   const response = await fetch('/api/students', {
@@ -10,10 +13,10 @@ export async function getStudents(signal: AbortSignal): Promise<Student[]> {
     throw new Error(`The students request failed (${response.status}).`)
   }
 
-  const students: Student[] = await response.json()
-  if (!Array.isArray(students)) {
+  const students = studentsResponseSchema.safeParse(await response.json())
+  if (!students.success) {
     throw new Error('The students response was invalid.')
   }
 
-  return students
+  return students.data
 }

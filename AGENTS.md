@@ -34,3 +34,12 @@
 - Use Tailwind utilities and shadcn/ui theme tokens. Keep UI copy in English, preserve keyboard access, and check narrow viewports.
 - Use TanStack Query for server state. Pass its abort signal to `fetch`, handle HTTP errors, and render loading, error, and empty states.
 - Use relative `/api/` URLs. Vite strips the prefix and forwards requests to NestJS at `http://127.0.0.1:3000` by default. Set `API_PROXY_TARGET` in the shell or in `apps/web/.env.local` to use another local API target. Production hosting must route the same prefix to NestJS.
+
+## Shared HTTP contracts
+
+- Keep feature HTTP schemas and their inferred types in `packages/contracts/src/<feature>/`, exported through `@dojomanager/contracts/<feature>`.
+- Within each feature, put Zod schemas and private validation helpers in `<feature>.schemas.ts`, inferred types in `<feature>.types.ts`, and public exports in `index.ts`. Use `import type` where appropriate and `.js` extensions in relative ESM imports.
+- Share request validation with NestJS and validate JSON responses with Zod in frontend API functions. HTTP dates are ISO strings; nullable fields remain nullable.
+- Keep Drizzle persistence types inside the backend. They describe database values, including `Date`, rather than serialized HTTP responses.
+- Build contracts before consumers. The root development command also watches contracts; restart standalone app development commands after editing contracts to rebuild them.
+- Reuse the workspace TypeScript, Zod, and Vitest versions. Test contract validation and frontend response parsing when changing HTTP contracts.

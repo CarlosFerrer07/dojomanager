@@ -1,5 +1,5 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import type { CreateStudentDto, UpdateStudentDto } from '../dto/students.dto.js';
+import type { CreateStudentDto, UpdateStudentDto } from '@dojomanager/contracts/students';
 import type { Student } from '../types/students.types.js';
 import { StudentsRepository } from '../repositories/students.repository.js';
 
