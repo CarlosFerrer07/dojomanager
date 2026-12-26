@@ -5,6 +5,5 @@ export function useStudents() {
   return useQuery({
     queryKey: ['students'],
     queryFn: ({ signal }) => getStudents(signal),
-    retry: 1,
   })
 }
