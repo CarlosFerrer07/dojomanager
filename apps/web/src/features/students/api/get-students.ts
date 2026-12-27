@@ -1,9 +1,9 @@
 import {
   studentsResponseSchema,
-  type Student,
+  type StudentsResponseDto,
 } from '@dojomanager/contracts/students'
 
-export async function getStudents(signal: AbortSignal): Promise<Student[]> {
+export async function getStudents(signal: AbortSignal): Promise<StudentsResponseDto> {
   const response = await fetch('/api/students', {
     headers: { Accept: 'application/json' },
     signal,

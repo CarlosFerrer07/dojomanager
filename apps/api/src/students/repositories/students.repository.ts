@@ -3,7 +3,7 @@ import { and, eq, isNotNull, isNull, lt, ne, or, sql } from 'drizzle-orm';
 import { DatabaseService } from '../../database/database.service.js';
 import { students } from '../../database/schema/students.js';
 import type {
-  Student,
+  StudentRow,
   StudentInsert,
   StudentUpdate,
 } from '../types/students.types.js';
@@ -14,7 +14,7 @@ export class StudentsRepository {
     @Inject(DatabaseService) private readonly databaseService: DatabaseService,
   ) {}
 
-  async findAll(active?: boolean, archived = false): Promise<Student[]> {
+  async findAll(active?: boolean, archived = false): Promise<StudentRow[]> {
     return this.databaseService.db
       .select()
       .from(students)
@@ -45,7 +45,7 @@ export class StudentsRepository {
     return result.rowCount ?? 0;
   }
 
-  async findOne(id: number): Promise<Student | undefined> {
+  async findOne(id: number): Promise<StudentRow | undefined> {
     const [student] = await this.databaseService.db
       .select()
       .from(students)
@@ -53,7 +53,7 @@ export class StudentsRepository {
     return student;
   }
 
-  async create(data: StudentInsert): Promise<Student> {
+  async create(data: StudentInsert): Promise<StudentRow> {
     const [student] = await this.databaseService.db
       .insert(students)
       .values(data)
@@ -65,7 +65,7 @@ export class StudentsRepository {
     id: number,
     data: StudentUpdate,
     updatedAt: Date,
-  ): Promise<Student | undefined> {
+  ): Promise<StudentRow | undefined> {
     const changes = or(
       data.firstName === undefined
         ? undefined
@@ -93,7 +93,7 @@ export class StudentsRepository {
     active: boolean,
     deactivatedAt: Date | null,
     updatedAt: Date,
-  ): Promise<Student | undefined> {
+  ): Promise<StudentRow | undefined> {
     const [student] = await this.databaseService.db
       .update(students)
       .set({

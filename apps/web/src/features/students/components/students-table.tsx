@@ -7,14 +7,14 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import type { Student } from '@dojomanager/contracts/students'
+import type { StudentResponseDto } from '@dojomanager/contracts/students'
 
 const joinedDate = new Intl.DateTimeFormat('en', {
   dateStyle: 'medium',
   timeZone: 'UTC',
 })
 
-export function StudentsTable({ students }: { students: Student[] }) {
+export function StudentsTable({ students }: { students: StudentResponseDto[] }) {
   return (
     <Table aria-label="Students" className="min-w-[36rem]">
       <TableHeader className="bg-muted/55">

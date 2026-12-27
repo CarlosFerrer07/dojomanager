@@ -10,7 +10,7 @@ import {
   StandardSchemaValidationPipe,
   UsePipes,
 } from '@nestjs/common';
-import type { Student } from '../types/students.types.js';
+import { toStudentResponseDto } from '../mappers/students.mapper.js';
 import { StudentsService } from '../services/students.service.js';
 import {
   createStudentSchema,
@@ -20,7 +20,9 @@ import {
 } from '@dojomanager/contracts/students';
 import type {
   CreateStudentDto,
+  StudentResponseDto,
   StudentsQueryDto,
+  StudentsResponseDto,
   UpdateStudentDto,
 } from '@dojomanager/contracts/students';
 
@@ -32,45 +34,54 @@ export class StudentsController {
   ) {}
 
   @Get()
-  findAll(
+  async findAll(
     @Query({ schema: studentsQuerySchema }) query: StudentsQueryDto,
-  ): Promise<Student[]> {
-    return this.studentsService.findAll(query.active, query.archived);
+  ): Promise<StudentsResponseDto> {
+    const students = await this.studentsService.findAll(
+      query.active,
+      query.archived,
+    );
+    return students.map(toStudentResponseDto);
   }
 
   @Get(':id')
-  findOne(
+  async findOne(
     @Param('id', { schema: studentIdSchema }) id: number,
-  ): Promise<Student> {
-    return this.studentsService.findOne(id);
+  ): Promise<StudentResponseDto> {
+    const student = await this.studentsService.findOne(id);
+    return toStudentResponseDto(student);
   }
 
   @Post()
-  create(
+  async create(
     @Body({ schema: createStudentSchema }) body: CreateStudentDto,
-  ): Promise<Student> {
-    return this.studentsService.create(body);
+  ): Promise<StudentResponseDto> {
+    const student = await this.studentsService.create(body);
+    return toStudentResponseDto(student);
   }
 
   @Patch(':id')
-  update(
+  async update(
     @Param('id', { schema: studentIdSchema }) id: number,
     @Body({ schema: updateStudentSchema }) body: UpdateStudentDto,
-  ): Promise<Student> {
-    return this.studentsService.update(id, body);
+  ): Promise<StudentResponseDto> {
+    const student = await this.studentsService.update(id, body);
+    return toStudentResponseDto(student);
   }
 
   @Patch(':id/deactivate')
-  deactivate(
+  async deactivate(
     @Param('id', { schema: studentIdSchema }) id: number,
-  ): Promise<Student> {
-    return this.studentsService.deactivate(id);
+  ): Promise<StudentResponseDto> {
+    const student = await this.studentsService.deactivate(id);
+    return toStudentResponseDto(student);
   }
 
   @Patch(':id/activate')
-  activate(
+  async activate(
     @Param('id', { schema: studentIdSchema }) id: number,
-  ): Promise<Student> {
-    return this.studentsService.activate(id);
+  ): Promise<StudentResponseDto> {
+    const student = await this.studentsService.activate(id);
+    return toStudentResponseDto(student);
   }
 }

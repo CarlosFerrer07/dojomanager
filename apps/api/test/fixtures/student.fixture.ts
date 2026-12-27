@@ -1,14 +1,4 @@
-import type { Student } from '../../src/students/types/students.types.js';
-
-type StudentResponse = Omit<
-  Student,
-  'createdAt' | 'updatedAt' | 'deactivatedAt' | 'archivedAt'
-> & {
-  createdAt: string;
-  updatedAt: string;
-  deactivatedAt: string | null;
-  archivedAt: string | null;
-};
+import type { StudentResponseDto } from '@dojomanager/contracts/students';
 
 export const studentInput = {
   firstName: 'Alex',
@@ -17,8 +7,8 @@ export const studentInput = {
 } as const;
 
 export function studentFixture(
-  overrides: Partial<StudentResponse> = {},
-): StudentResponse {
+  overrides: Partial<StudentResponseDto> = {},
+): StudentResponseDto {
   return {
     id: 1,
     ...studentInput,
@@ -31,7 +21,7 @@ export function studentFixture(
   };
 }
 
-export function studentRow(student: StudentResponse) {
+export function studentRow(student: StudentResponseDto) {
   // Drizzle reads PostgreSQL result rows in column-selection order.
   return [
     student.id,

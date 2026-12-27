@@ -41,5 +41,7 @@
 - Within each feature, put Zod schemas and private validation helpers in `<feature>.schemas.ts`, inferred types in `<feature>.types.ts`, and public exports in `index.ts`. Use `import type` where appropriate and `.js` extensions in relative ESM imports.
 - Share request validation with NestJS and validate JSON responses with Zod in frontend API functions. HTTP dates are ISO strings; nullable fields remain nullable.
 - Keep Drizzle persistence types inside the backend. They describe database values, including `Date`, rather than serialized HTTP responses.
+- Use the `Row` suffix for persistence models, such as `StudentRow`, and the `ResponseDto` suffix for shared HTTP responses, such as `StudentResponseDto` and `StudentsResponseDto`. Apply this convention to future features.
+- Follow the Mapper Pattern at the HTTP boundary. Keep persistence models in services and repositories, and have controllers call pure functions in the feature's `mappers/` directory to produce shared response DTOs. Map each contract field explicitly, serialize dates with `toISOString()`, and preserve nullable values.
 - Build contracts before consumers. The root development command also watches contracts; restart standalone app development commands after editing contracts to rebuild them.
 - Reuse the workspace TypeScript, Zod, and Vitest versions. Test contract validation and frontend response parsing when changing HTTP contracts.

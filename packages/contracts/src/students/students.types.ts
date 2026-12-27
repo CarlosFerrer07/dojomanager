@@ -11,6 +11,6 @@ import type {
 export type StudentsQueryDto = z.infer<typeof studentsQuerySchema>;
 export type CreateStudentDto = z.infer<typeof createStudentSchema>;
 export type UpdateStudentDto = z.infer<typeof updateStudentSchema>;
-export type Student = z.infer<typeof studentSchema>;
+export type StudentResponseDto = z.infer<typeof studentSchema>;
 export type StudentId = z.infer<typeof studentIdSchema>;
-export type StudentsResponse = z.infer<typeof studentsResponseSchema>;
+export type StudentsResponseDto = z.infer<typeof studentsResponseSchema>;

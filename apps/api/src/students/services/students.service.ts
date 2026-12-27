@@ -1,6 +1,6 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { CreateStudentDto, UpdateStudentDto } from '@dojomanager/contracts/students';
-import type { Student } from '../types/students.types.js';
+import type { StudentRow } from '../types/students.types.js';
 import { StudentsRepository } from '../repositories/students.repository.js';
 
 @Injectable()
@@ -10,7 +10,7 @@ export class StudentsService {
     private readonly studentsRepository: StudentsRepository,
   ) {}
 
-  findAll(active?: boolean, archived?: boolean): Promise<Student[]> {
+  findAll(active?: boolean, archived?: boolean): Promise<StudentRow[]> {
     return this.studentsRepository.findAll(active, archived);
   }
 
@@ -18,7 +18,7 @@ export class StudentsService {
     return this.studentsRepository.archiveInactiveStudents();
   }
 
-  async findOne(id: number): Promise<Student> {
+  async findOne(id: number): Promise<StudentRow> {
     const student = await this.studentsRepository.findOne(id);
     if (!student) {
       throw new NotFoundException(`Student ${id} not found`);
@@ -26,7 +26,7 @@ export class StudentsService {
     return student;
   }
 
-  create(data: CreateStudentDto): Promise<Student> {
+  create(data: CreateStudentDto): Promise<StudentRow> {
     return this.studentsRepository.create({
       ...data,
       active: true,
@@ -34,12 +34,12 @@ export class StudentsService {
     });
   }
 
-  async update(id: number, data: UpdateStudentDto): Promise<Student> {
+  async update(id: number, data: UpdateStudentDto): Promise<StudentRow> {
     const student = await this.studentsRepository.update(id, data, new Date());
     return student ?? this.findOne(id);
   }
 
-  async deactivate(id: number): Promise<Student> {
+  async deactivate(id: number): Promise<StudentRow> {
     const now = new Date();
     const student = await this.studentsRepository.updateStatus(
       id,
@@ -50,7 +50,7 @@ export class StudentsService {
     return student ?? this.findOne(id);
   }
 
-  async activate(id: number): Promise<Student> {
+  async activate(id: number): Promise<StudentRow> {
     const student = await this.studentsRepository.updateStatus(
       id,
       true,

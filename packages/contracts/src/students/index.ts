@@ -8,9 +8,9 @@ export {
 } from "./students.schemas.js";
 export type {
   CreateStudentDto,
-  Student,
+  StudentResponseDto,
   StudentId,
   StudentsQueryDto,
-  StudentsResponse,
+  StudentsResponseDto,
   UpdateStudentDto,
 } from "./students.types.js";
