@@ -1,11 +1,15 @@
 import { CircleAlert, UsersRound } from 'lucide-react'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useStudents } from '../hooks/use-students'
+import type { StudentFilter } from '../types/student-filter'
+import { StudentsFilters } from './students-filters'
 import { StudentsTable } from './students-table'
 
 export function StudentsPage() {
-  const studentsQuery = useStudents()
+  const [filter, setFilter] = useState<StudentFilter>('all')
+  const studentsQuery = useStudents(filter)
   const { data: students } = studentsQuery
 
   return (
@@ -18,6 +22,10 @@ export function StudentsPage() {
           </p>
         )}
       </header>
+
+      <div className="mb-4">
+        <StudentsFilters filter={filter} onFilterChange={setFilter} />
+      </div>
 
       <div className="overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm">
         <StudentsContent query={studentsQuery} />
