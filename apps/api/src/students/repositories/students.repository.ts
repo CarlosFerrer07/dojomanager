@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, eq, isNotNull, isNull, lt, ne, or, sql } from 'drizzle-orm';
+import { and, asc, eq, isNotNull, isNull, lt, ne, or, sql } from 'drizzle-orm';
 import { DatabaseService } from '../../database/database.service.js';
 import { students } from '../../database/schema/students.js';
 import type {
@@ -25,7 +25,8 @@ export class StudentsRepository {
             : isNull(students.archivedAt),
           active === undefined ? undefined : eq(students.active, active),
         ),
-      );
+      )
+      .orderBy(asc(students.id));
   }
 
   async archiveInactiveStudents(): Promise<number> {
