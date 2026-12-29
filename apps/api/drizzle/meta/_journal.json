@@ -22,6 +22,13 @@
       "when": 1798186130202,
       "tag": "0002_add_student_archived_at",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798543608291,
+      "tag": "0003_create_classes",
+      "breakpoints": true
     }
   ]
 }
