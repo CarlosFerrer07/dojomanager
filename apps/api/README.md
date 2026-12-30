@@ -57,6 +57,19 @@ $ pnpm run test:e2e
 $ pnpm run test:cov
 ```
 
+## Classes timestamp migration
+
+Before deploying `0004_enforce_class_timestamp_constraints`, run the read-only
+preflight from the repository root against the intended database.
+
+```bash
+psql --dbname="$DATABASE_URL" --set=ON_ERROR_STOP=1 --file=apps/api/scripts/check_classes_timestamps.sql
+```
+
+Resolve infinite dates and intervals that become invalid after rounding before
+migrating. Review the rows marked as changed to confirm the new start and end
+times. The query returns no rows when there is nothing to review.
+
 ## Deployment
 
 When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.

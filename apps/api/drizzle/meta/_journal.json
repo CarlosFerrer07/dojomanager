@@ -29,6 +29,13 @@
       "when": 1798543608291,
       "tag": "0003_create_classes",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798624584928,
+      "tag": "0004_enforce_class_timestamp_constraints",
+      "breakpoints": true
     }
   ]
 }
