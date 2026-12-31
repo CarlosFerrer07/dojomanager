@@ -1,6 +1,6 @@
 # Project guidelines
 
-- Stack: React, Vite, TypeScript, NestJS, PostgreSQL, Drizzle, and pnpm workspaces.
+- Stack: React, React Router, Vite, TypeScript, NestJS, PostgreSQL, Drizzle, and pnpm workspaces.
 - Learn the technologies and build a portfolio project.
 - Avoid overengineering.
 - Work incrementally, one task at a time.
@@ -31,11 +31,14 @@
 
 - Organize domain code under `apps/web/src/features/<feature>/`. Keep UI in `components/`, query hooks in `hooks/`, response types in `types/`, and requests in `api/`.
 - Keep reusable shadcn/ui primitives in `src/components/ui/` and access shared modules through the `@/` alias.
+- Define page routes, sidebar entries, and route-level lazy loading together in `src/routes/app.routes.tsx`. Render pages through the main layout's outlet and use React Router links for internal navigation.
+- Keep the TanStack Query provider above the router so its cache persists across page changes.
 - Use Tailwind utilities and shadcn/ui theme tokens. Keep UI copy in English, preserve keyboard access, and check narrow viewports.
 - Use TanStack Query for server state. Pass its abort signal to `fetch`, handle HTTP errors, and render loading, error, and empty states.
 - Keep write requests in feature API modules and use TanStack Query mutations. Invalidate the feature's common query key on success so filtered lists are refreshed. Keep dialogs open on failure and disable repeated submissions while a write is pending.
 - Validate student forms with the shared Zod contracts through React Hook Form. Send only changed fields in PATCH requests and skip empty updates. Confirm student status changes with an AlertDialog.
 - Use relative `/api/` URLs. Vite strips the prefix and forwards requests to NestJS at `http://127.0.0.1:3000` by default. Set `API_PROXY_TARGET` in the shell or in `apps/web/.env.local` to use another local API target. Production hosting must route the same prefix to NestJS.
+- Serve the frontend's `index.html` for direct requests to frontend routes such as `/classes`. Apply this history fallback after the `/api/` proxy and static asset handling.
 
 ## Shared HTTP contracts
 
